@@ -1,0 +1,3 @@
+## 2024-04-14 - Accessible Accordion State Re-Introduction
+**Learning:** Pure CSS accordions using `:focus-within` and `:hover` present significant accessibility challenges. Because there is no JavaScript state managing whether the accordion is open, it's impossible to dynamically toggle screen-reader attributes like `aria-expanded="true/false"`. This pattern is also prone to causing linting errors when state variables are declared but unused because developers thought a pure CSS solution was cleaner.
+**Action:** Always wire up visual state toggles to a JS variable even if CSS could technically handle the display conditionally. This allows mapping `aria-expanded` properly to interactive elements and improves UX across all interaction methods.
