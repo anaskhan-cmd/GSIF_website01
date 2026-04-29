@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-body bg-background text-on-surface scroll-smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headline;
+  }
+}
+
+@layer utilities {
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    display: inline-block;
+    vertical-align: middle;
+  }
+  .hero-icon {
+    font-variation-settings: 'FILL' 0.7, 'wght' 700, 'GRAD' 0, 'opsz' 24 !important;
+  }
+  .font-editorial { font-family: 'Montserrat Alternates', sans-serif; }
+  .font-ui { font-family: 'Sora', sans-serif; }
+  .scale-102-hover:hover { transform: scale(1.02); }
+  .cubic-bezier-ease-in-out { transition-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+
+  .linen-texture {
+    background-color: #F3EBDD;
+    background-image:
+        linear-gradient(90deg, rgba(0,0,0,.02) 50%, transparent 50%),
+        linear-gradient(rgba(0,0,0,.02) 50%, transparent 50%);
+    background-size: 3px 3px;
+    position: relative;
+  }
+  .linen-texture::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3BaseFilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+  }
+  .linen-texture-dark {
+    background-color: #0A0A09;
+    background-image:
+        linear-gradient(90deg, rgba(255,255,255,.01) 50%, transparent 50%),
+        linear-gradient(rgba(255,255,255,.01) 50%, transparent 50%);
+    background-size: 3px 3px;
+  }
+  .tight-caps {
+    letter-spacing: 0.025em;
+  }
+
+  .hero-gradient {
+    background: radial-gradient(circle at 10% 20%, rgba(0, 54, 35, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(130, 85, 9, 0.05) 0%, transparent 50%);
+  }
+}
+
+@layer components {
+  .interactive-card {
+    @apply transition-all duration-500 ease-in-out cursor-pointer overflow-hidden;
+  }
+  .interactive-card:hover .details-overlay {
+    @apply translate-y-0 opacity-100;
+  }
+  .accordion-content {
+    @apply overflow-hidden transition-all duration-500 ease-in-out;
+  }
+  .timeline-step:hover .step-details {
+    @apply max-h-40 opacity-100 mt-4;
+  }
+  .image-reveal:hover .reveal-panel {
+    @apply translate-y-0;
+  }
+  .glass-morphism {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+  }
+  .glass-panel {
+    background: rgba(243, 235, 221, 0.7);
+    backdrop-filter: blur(12px);
+  }
+  .glass-nav {
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+  .editorial-shadow {
+    box-shadow: 0 40px 80px -20px rgba(30, 27, 19, 0.04);
+  }
+  .editorial-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 2rem;
+  }
+
+  .details-overlay {
+    @apply absolute inset-0 bg-primary/95 flex flex-col justify-center p-8 translate-y-full opacity-0 transition-all duration-500;
+  }
+  .reveal-panel {
+    @apply absolute inset-x-0 bottom-0 bg-primary/90 text-white p-6 translate-y-full transition-transform duration-500;
+  }
+  .step-details {
+    @apply max-h-0 opacity-0 overflow-hidden transition-all duration-500 text-sm font-normal text-on-surface/70;
+  }
+
+  .pillar-card-wrapper {
+    perspective: 1000px;
+  }
+  .pillar-card {
+    @apply bg-white border border-outline-variant/30 p-8 flex flex-col justify-between min-h-[320px] relative transition-transform duration-500;
+    transform-style: preserve-3d;
+    box-shadow:
+        20px 20px 60px #d9d1c4,
+        -20px -20px 60px #ffffff;
+  }
+  .pillar-card-1 { transform: rotateY(-5deg) rotateX(2deg); }
+  .pillar-card-2 { transform: rotateY(-2deg) rotateX(1deg); }
+  .pillar-card-3 { transform: rotateY(2deg) rotateX(1deg); }
+  .pillar-card-4 { transform: rotateY(5deg) rotateX(2deg); }
+  .pillar-depth {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    @apply border-r-4 border-b-4 border-outline-variant/10 pointer-events-none;
+    transform: translateZ(-1px);
+  }
+  .pillar-card:hover {
+    @apply border-primary/40;
+  }
+
+  .onboarding-card {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .onboarding-card:hover {
+    transform: translateY(-4px);
+    background-color: #f5eddf;
+    border-color: #C08A3E;
+  }
+}
