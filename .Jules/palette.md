@@ -1,0 +1,3 @@
+## 2024-05-24 - Accordion Accessibility and Interactivity
+**Learning:** Found a pattern where accordions used CSS `:hover` and `:focus-within` for expanding content, making them inaccessible for touch devices (mobile users) and confusing for screen readers due to missing ARIA attributes. A state function `toggleAccordion` existed but was unused.
+**Action:** When implementing or refactoring accordions, always ensure they are state-driven using React state (or similar) rather than relying purely on CSS pseudo-classes. Ensure `<button>` elements trigger the state, and always include `aria-expanded` and `aria-controls` to communicate state to assistive technologies, along with `focus-visible` styles for keyboard navigation.
